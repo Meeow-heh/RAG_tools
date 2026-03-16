@@ -18,7 +18,8 @@ SECTIONS = [
     "Фармакологические свойства и применение"
 ]
 
-ALL_HEADERS = ["название растения"] + SECTIONS
+NAME_HEADER = "название растения"
+ALL_HEADERS = [ NAME_HEADER ] + SECTIONS
 HEADER_PATTERN = r'^(' + '|'.join(re.escape(h) for h in ALL_HEADERS) + r')\s*:'
 
 def get_size(text):
@@ -127,10 +128,10 @@ def process_file(filepath, output_dir):
     if curr_key:
         sections[curr_key] = '\n'.join(curr_lines).strip()
 
-    if "название растения" not in sections:
+    if NAME_HEADER not in sections:
         return None
 
-    name_content = sections["название растения"]
+    name_content = sections[NAME_HEADER]
     base_name = os.path.splitext(os.path.basename(filepath))[0]
 
     for idx, sec in enumerate(SECTIONS, 1):
